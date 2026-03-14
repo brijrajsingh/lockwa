@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LockWa — Share a Secret</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>&#128274; LockWa</h1>
+      <p class="tagline">Share secrets securely. Zero knowledge. Burn after reading.</p>
+    </header>
+
+    <!-- Step 1: Create Secret -->
+    <section id="step-create" class="card">
+      <h2>Create a Secret</h2>
+      <div class="form-group">
+        <label for="secret-input">Your secret</label>
+        <textarea
+          id="secret-input"
+          rows="6"
+          maxlength="65000"
+          placeholder="Paste your API key, password, code snippet, or any confidential text…"
+          autocomplete="off"
+          spellcheck="false"
+        ></textarea>
+        <small id="char-count">0 / 65,000</small>
+      </div>
+
+      <div class="form-group">
+        <label for="ttl-select">Expires after</label>
+        <select id="ttl-select">
+          <option value="300000">5 minutes</option>
+          <option value="900000" selected>15 minutes</option>
+          <option value="1800000">30 minutes</option>
+          <option value="3600000">1 hour</option>
+          <option value="86400000">24 hours</option>
+        </select>
+      </div>
+
+      <button id="btn-create" class="btn-primary">Encrypt &amp; Create Link</button>
+
+      <div id="error-msg" class="error-msg" hidden></div>
+    </section>
+
+    <!-- Step 2: Share Link -->
+    <section id="step-share" class="card" hidden>
+      <h2>&#9989; Secret Created</h2>
+      <p>Share this link with the recipient. It can only be viewed <strong>once</strong>.</p>
+
+      <div class="link-box">
+        <input id="share-link" type="text" readonly />
+        <button id="btn-copy" class="btn-secondary">Copy</button>
+      </div>
+
+      <div class="info-box">
+        <p>&#9888;&#65039; The encryption key is in the URL fragment (<code>#…</code>) and is <strong>never sent to the server</strong>.</p>
+        <p>&#128337; This link will expire based on your selected time or after the first view — whichever comes first.</p>
+      </div>
+
+      <button id="btn-new" class="btn-outline">Create Another Secret</button>
+    </section>
+
+    <footer>
+      <p>End-to-end encrypted. Nothing stored on disk. <a href="https://github.com" target="_blank" rel="noopener">Open Source</a></p>
+    </footer>
+  </div>
+
+  <script src="/js/crypto.js"></script>
+  <script src="/js/create.js"></script>
+</body>
+</html>

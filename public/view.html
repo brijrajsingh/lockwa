@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LockWa — View Secret</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>&#128274; LockWa</h1>
+      <p class="tagline">One-time secret viewer</p>
+    </header>
+
+    <!-- State: Loading / checking -->
+    <section id="step-loading" class="card">
+      <div class="loader"></div>
+      <p>Checking secret…</p>
+    </section>
+
+    <!-- State: Ready to reveal -->
+    <section id="step-confirm" class="card" hidden>
+      <h2>&#128272; Secret Ready</h2>
+      <p>Someone shared a secret with you. Revealing it will <strong>permanently delete</strong> it from the server.</p>
+      <p class="warning-text">This action cannot be undone. The secret can only be viewed once.</p>
+      <button id="btn-reveal" class="btn-primary">Reveal Secret</button>
+    </section>
+
+    <!-- State: Revealed -->
+    <section id="step-revealed" class="card" hidden>
+      <h2>&#128275; Decrypted Secret</h2>
+      <div class="secret-display">
+        <pre id="secret-content"></pre>
+        <button id="btn-copy-secret" class="btn-secondary">Copy</button>
+      </div>
+      <p class="warning-text">&#128293; This secret has been permanently deleted from the server. Save it now if needed.</p>
+      <a href="/" class="btn-outline">Share Your Own Secret</a>
+    </section>
+
+    <!-- State: Error -->
+    <section id="step-error" class="card" hidden>
+      <h2>&#10060; Secret Unavailable</h2>
+      <p id="error-text">This secret has expired or has already been viewed.</p>
+      <a href="/" class="btn-outline">Create a New Secret</a>
+    </section>
+
+    <footer>
+      <p>End-to-end encrypted. Nothing stored on disk.</p>
+    </footer>
+  </div>
+
+  <script src="/js/crypto.js"></script>
+  <script src="/js/view.js"></script>
+</body>
+</html>
